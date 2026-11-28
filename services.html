@@ -7,428 +7,307 @@
 
 <title>Services | Gabriel Venegas Folklórico Mail Club</title>
 
-<!-- Shared CSS -->
+<!-- SHARED CSS -->
 <link rel="stylesheet" href="style.css">
 
-<!-- Social icons -->
+<!-- SOCIAL MEDIA ICONS -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
 
-/* SERVICES PAGE */
+/* ========================================
+   GENERAL SERVICES PAGE
+   ======================================== */
 
 .services-page {
-  background: #ffffff;
   color: #69432e;
+  background: #ffffff;
 }
 
-.services-heading {
-  padding: 65px 20px;
-  text-align: center;
+.services-page .service-section {
+  padding: clamp(36px, 6vw, 80px) 24px;
 }
 
-.services-heading h2 {
-  font-size: clamp(32px, 5vw, 56px);
-  font-weight: normal;
-  letter-spacing: .15em;
+.services-page .cream {
+  background: #F7EEDC;
 }
 
-.services-heading p {
-  max-width: 600px;
-  margin: 12px auto 0;
-  color: #76695f;
-  line-height: 1.7;
-}
-
-/* SUBSCRIPTION PODS */
-
-.pods-section {
-  background: #e9d5b5;
-  padding: 65px 20px 80px;
-}
-
-.pods-wrap {
+.service-wrap {
   max-width: 1100px;
   margin: auto;
 }
 
-.pods-heading {
-  font-size: clamp(22px, 3vw, 32px);
+.service-title {
+  font-size: clamp(26px, 4vw, 42px);
   font-weight: normal;
   text-align: center;
-  margin-bottom: 36px;
-}
-
-.pods-top,
-.pods-bottom {
-  display: flex;
-  justify-content: center;
-  gap: 25px;
-}
-
-.pods-top {
-  margin-bottom: 28px;
-}
-
-/* LARGER ROUNDED PODS */
-
-.subscription-pod {
-  width: 250px;
-  max-width: 100%;
-  min-width: 0;
-
-  background: #fffaf2;
-  border: 2px solid #69432e;
-  border-radius: 110px;
-  overflow: hidden;
-
-  display: flex;
-  flex-direction: column;
-  text-align: center;
-
-  box-shadow: 0 8px 20px rgba(71,45,27,.1);
-
-  transition: transform .25s ease,
-              box-shadow .25s ease;
-}
-
-.subscription-pod:hover,
-.subscription-pod:focus-within {
-  transform: translateY(-9px) scale(1.035);
-  box-shadow: 0 18px 30px rgba(71,45,27,.22);
-}
-
-/* IMAGE AREA - LOWER DIVIDING LINE */
-
-.pod-photo {
-  height: 215px;
-  flex-shrink: 0;
-  position: relative;
-  background: #eaeaea;
-  overflow: hidden;
-  border-bottom: 2px solid #69432e;
-}
-
-.pod-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.photo-label {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: #555;
-  font: 13px Arial, sans-serif;
-  letter-spacing: .07em;
-  pointer-events: none;
-}
-
-.pod-photo:has(img:not([style*="display: none"])) .photo-label {
-  display: none;
-}
-
-/* SAVINGS BADGE */
-
-.saving {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-
-  width: max-content;
-  max-width: 90%;
-  padding: 7px 12px;
-  border-radius: 30px;
-
-  background: rgba(105,67,46,.94);
-  color: #ffffff;
-  font: 600 12px Arial, sans-serif;
-}
-
-/* POD TEXT */
-
-.pod-info {
-  padding: 22px 17px 30px;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-}
-
-.pod-info h3 {
-  font-size: 19px;
-  font-weight: normal;
-  line-height: 1.35;
-  min-height: 55px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.pod-price {
-  font-size: 25px;
-  font-weight: bold;
-  line-height: 1.2;
-}
-
-.pod-price small {
-  display: block;
-  font-size: 12px;
-  font-weight: normal;
-  color: #76695f;
-  margin-top: 5px;
-}
-
-/* BUTTONS */
-
-.pod-button,
-.purchase-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-
-  background: #69432e;
-  color: #ffffff;
-  text-decoration: none;
-
-  border: 1px solid #69432e;
-  border-radius: 9px;
-
-  padding: 13px 19px;
-  min-height: 44px;
-  font-size: 12px;
-  letter-spacing: 1px;
-
-  transition: background .2s ease,
-              color .2s ease;
-}
-
-.pod-button:hover,
-.pod-button:focus-visible,
-.purchase-button:hover,
-.purchase-button:focus-visible {
-  background: #ffffff;
-  color: #69432e;
-}
-
-.pod-button {
-  width: 100%;
-  max-width: 185px;
-  margin-top: auto;
-}
-
-/* DETAIL ROWS */
-
-.details-area {
-  width: 100%;
-  padding: 25px 0 60px;
-}
-
-.detail-row {
-  display: grid;
-  grid-template-columns: minmax(0,310px) minmax(0,1fr);
-  align-items: center;
-  gap: clamp(28px,6vw,80px);
-
-  padding: 65px max(24px, calc((100% - 1060px)/2));
-  border-bottom: 1px solid #e9d5b5;
-}
-
-/* BROWN BACKGROUNDS ON ROWS 4 AND 6 */
-
-.detail-row:nth-child(2),
-.detail-row:nth-child(4) {
-  background: #e9d5b5;
-}
-
-/* SCROLL TARGETS */
-
-.detail-copy h2[id] {
-  scroll-margin-top: 220px;
-}
-
-/* ALTERNATING IMAGE POSITIONS */
-
-.detail-row.reverse {
-  grid-template-columns: minmax(0,1fr) minmax(0,310px);
-}
-
-.detail-row.reverse .detail-image {
-  order: 2;
-}
-
-.detail-row.reverse .detail-copy {
-  order: 1;
-}
-
-/* DETAIL IMAGE */
-
-.detail-image {
-  width: 100%;
-  max-width: 310px;
-  aspect-ratio: 3 / 4;
-
-  background: #eaeaea;
-  border: 8px solid #171717;
-  border-radius: 22px;
-  overflow: hidden;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #555;
-}
-
-.detail-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.detail-placeholder {
-  font: 12px Arial, sans-serif;
-  text-align: center;
-  padding: 12px;
-}
-
-.detail-image:has(img:not([style*="display: none"])) .detail-placeholder {
-  display: none;
-}
-
-/* DETAIL TEXT */
-
-.detail-copy h2 {
-  font-size: clamp(26px,3vw,36px);
-  font-weight: normal;
-  margin-bottom: 14px;
-}
-
-.detail-price {
-  font-size: 24px;
-  font-weight: bold;
-  margin-bottom: 15px;
-}
-
-.detail-copy p {
-  font-size: 16px;
-  line-height: 1.8;
-  color: #76695f;
   margin-bottom: 18px;
 }
 
-.purchase-button {
-  min-width: 175px;
-  margin-top: 5px;
+.service-intro {
+  max-width: 700px;
+  margin: 0 auto 30px;
+  text-align: center;
+  line-height: 1.8;
+  color: #76695f;
 }
 
-/* TABLET */
+/* ========================================
+   IMAGE GRIDS AND PLACEHOLDERS
+   ======================================== */
 
-@media (max-width: 800px) {
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
 
-  .pods-top,
-  .pods-bottom {
+.service-photo {
+  position: relative;
+  background: #E9D5B5;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.service-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service-photo img[hidden] {
+  display: none !important;
+}
+
+.service-photo span {
+  padding: 15px;
+  color: #69432e;
+  font-size: 14px;
+}
+
+/* ========================================
+   ROW 1 - INTRODUCTION BANNER
+   ======================================== */
+
+.service-banner {
+  aspect-ratio: 16 / 6;
+}
+
+/* ========================================
+   ROW 2 AND 3 - CONTENTS AND EDITIONS
+   ======================================== */
+
+.service-item {
+  text-align: center;
+  min-width: 0;
+}
+
+.service-item h3,
+.service-plan h3 {
+  font-size: 23px;
+  font-weight: normal;
+  margin: 16px 0 10px;
+}
+
+.service-item p,
+.service-plan p,
+.culture-copy p {
+  color: #76695f;
+  line-height: 1.7;
+}
+
+.envelope-grid .service-photo {
+  aspect-ratio: 4 / 3;
+  background: #ffffff;
+}
+
+/* ========================================
+   ROW 4 - SUBSCRIPTION PLANS
+   ======================================== */
+
+.service-plan {
+  background: #ffffff;
+  border: 1px solid #E9D5B5;
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  gap: 12px;
+}
+
+.service-plan h3 {
+  margin: 0;
+}
+
+.service-price {
+  font-size: 26px;
+  color: #69432e;
+}
+
+.service-plan ul {
+  list-style: none;
+  line-height: 1.7;
+  color: #76695f;
+  font-size: 15px;
+}
+
+.service-plan li {
+  padding: 5px 0;
+}
+
+/* SUBSCRIBE BUTTONS */
+
+.service-cta {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: #69432e;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 13px 22px;
+  border-radius: 8px;
+  min-height: 44px;
+  margin-top: 16px;
+  transition: background 0.25s ease;
+}
+
+.service-cta:hover,
+.service-cta:focus-visible {
+  background: #B77A53;
+}
+
+.service-plan .service-cta {
+  margin-top: auto;
+}
+
+/* ========================================
+   ROW 5 - CULTURAL EXPERIENCE
+   ======================================== */
+
+.culture-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 50px;
+  align-items: center;
+}
+
+.culture-copy .service-title {
+  text-align: left;
+}
+
+/* ========================================
+   ROW 6 - FREQUENTLY ASKED QUESTIONS
+   ======================================== */
+
+.service-faq {
+  max-width: 780px;
+  margin: auto;
+}
+
+.service-faq details {
+  border-bottom: 1px solid #C8A989;
+  padding: 17px 0;
+}
+
+.service-faq summary {
+  cursor: pointer;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.service-faq details p {
+  color: #76695f;
+  line-height: 1.7;
+  padding: 12px 0 0;
+}
+
+.service-center {
+  text-align: center;
+  margin-top: 25px;
+}
+
+/* ========================================
+   TABLET RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 750px) {
+
+  .service-grid {
     gap: 14px;
   }
 
-  .subscription-pod {
-    width: 225px;
-    border-radius: 90px;
+  .plan-grid {
+    grid-template-columns: 1fr;
   }
 
-  .pod-photo {
-    height: 190px;
+  .service-plan {
+    max-width: 480px;
+    width: 100%;
+    margin: auto;
   }
 
-  .pod-info {
-    padding: 17px 11px 23px;
+  .culture-grid {
+    gap: 24px;
   }
 
-  .pod-info h3 {
-    font-size: 16px;
+  .service-item h3 {
+    font-size: 18px;
   }
 
-  .pod-price {
-    font-size: 21px;
+  .service-item p {
+    font-size: 14px;
   }
 
-  .pod-button {
-    font-size: 10px;
-    padding: 10px 6px;
-  }
-
-  .detail-row {
-    grid-template-columns: minmax(0,230px) minmax(0,1fr);
-    gap: 28px;
-  }
-
-  .detail-row.reverse {
-    grid-template-columns: minmax(0,1fr) minmax(0,230px);
-  }
 }
 
-/* PHONE */
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+   ======================================== */
 
-@media (max-width: 600px) {
+@media (max-width: 480px) {
 
-  .pods-top,
-  .pods-bottom {
-    flex-wrap: wrap;
-    gap: 18px;
+  .services-page .service-section {
+    padding: 35px 15px;
   }
 
-  .subscription-pod {
-    width: min(100%,250px);
-    border-radius: 100px;
+  .envelope-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .pod-photo {
-    height: 205px;
-  }
-
-  .detail-row,
-  .detail-row.reverse {
+  .edition-grid {
     grid-template-columns: 1fr;
-    gap: 22px;
-    padding: 45px 20px;
   }
 
-  .detail-row.reverse .detail-image,
-  .detail-row.reverse .detail-copy {
-    order: initial;
+  .edition-grid .service-photo {
+    max-width: 240px;
+    margin: auto;
   }
 
-  .detail-image {
+  .culture-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .culture-grid .service-photo {
     max-width: 260px;
-    justify-self: center;
+    width: 100%;
+    margin: auto;
   }
 
-  .detail-copy {
+  .culture-copy .service-title {
     text-align: center;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .service-banner {
+    aspect-ratio: 16 / 9;
   }
 
-  .subscription-pod {
-    transition: none;
-  }
-
-  .subscription-pod:hover,
-  .subscription-pod:focus-within {
-    transform: none;
-  }
 }
 
 </style>
@@ -436,7 +315,9 @@
 
 <body>
 
-<!-- NAVIGATION -->
+<!-- ========================================
+     HEADER AND NAVIGATION
+     ======================================== -->
 
 <header>
 
@@ -454,164 +335,206 @@
   </div>
 
   <nav class="navigation" aria-label="Main navigation">
+
     <a href="index.html">HOME</a>
+
     <a href="about-gallery.html">ABOUT ME/GALLERY</a>
+
     <a href="services.html" aria-current="page">SERVICES</a>
+
     <a href="contact.html">SUBSCRIBE</a>
+
   </nav>
 
 </header>
 
 <main class="services-page">
 
-  <!-- SERVICES HEADING -->
+  <!-- ========================================
+       ROW 1 - OUR SERVICES
+       WHITE BACKGROUND
+       ======================================== -->
 
-  <section class="services-heading">
-    <h2>SERVICES</h2>
-    <p>
-      Choose how you'd like to experience the stories,
-      photographs, and traditions of Folklórico Mail Club.
-    </p>
-  </section>
+  <section class="service-section">
 
-  <!-- SUBSCRIPTION PODS -->
+    <div class="service-wrap">
 
-  <section class="pods-section">
+      <h2 class="service-title">Our Services</h2>
 
-    <div class="pods-wrap">
+      <p class="service-intro">
+        Experience the beauty of Mexico’s regional traditions
+        through a monthly collection of art, stories and folklórico.
+      </p>
 
-      <h2 class="pods-heading">Explore Our Editions</h2>
+      <div class="service-photo service-banner">
 
-      <!-- TOP TWO PODS -->
+        <span>MAIL COLLECTION BANNER</span>
 
-      <div class="pods-top">
-
-        <!-- MONTHLY BOY -->
-
-        <article class="subscription-pod">
-
-          <div class="pod-photo">
-            <img src="Service1.jpg"
-                 alt="Monthly Boy edition"
-                 onerror="this.style.display='none'">
-            <span class="photo-label">SERVICE 1 IMAGE</span>
-          </div>
-
-          <div class="pod-info">
-            <h3>Monthly Boy</h3>
-            <div class="pod-price">
-              $16.00
-              <small>per month</small>
-            </div>
-            <a class="pod-button" href="#monthly-boy">
-              MORE DETAILS
-            </a>
-          </div>
-
-        </article>
-
-        <!-- MONTHLY GIRL -->
-
-        <article class="subscription-pod">
-
-          <div class="pod-photo">
-            <img src="Service2.jpg"
-                 alt="Monthly Girl edition"
-                 onerror="this.style.display='none'">
-            <span class="photo-label">SERVICE 2 IMAGE</span>
-          </div>
-
-          <div class="pod-info">
-            <h3>Monthly Girl</h3>
-            <div class="pod-price">
-              $16.00
-              <small>per month</small>
-            </div>
-            <a class="pod-button" href="#monthly-girl">
-              MORE DETAILS
-            </a>
-          </div>
-
-        </article>
+        <img src="ServiceBanner.jpg"
+             alt="Mail collection banner"
+             onerror="this.hidden=true">
 
       </div>
 
-      <!-- BOTTOM THREE PODS -->
+    </div>
 
-      <div class="pods-bottom">
+  </section>
 
-        <!-- YEARLY BOY -->
+  <!-- ========================================
+       ROW 2 - WHAT'S INSIDE YOUR ENVELOPE
+       CREAM BACKGROUND
+       ======================================== -->
 
-        <article class="subscription-pod">
+  <section class="service-section cream">
 
-          <div class="pod-photo">
-            <img src="Service3.jpg"
-                 alt="Yearly Boy edition"
-                 onerror="this.style.display='none'">
-            <span class="photo-label">SERVICE 3 IMAGE</span>
-            <span class="saving">SAVE $27.01</span>
+    <div class="service-wrap">
+
+      <h2 class="service-title">
+        What's Inside Your Envelope?
+      </h2>
+
+      <p class="service-intro">
+        Discover a new Mexican state through six special
+        elements in your monthly mail.
+      </p>
+
+      <div class="service-grid envelope-grid">
+
+        <!-- ITEM 1 - PHOTOGRAPH -->
+
+        <article class="service-item">
+
+          <div class="service-photo">
+
+            <span>PHOTOGRAPH IMAGE</span>
+
+            <img src="MailPhoto.jpg"
+                 alt="Printed photograph"
+                 loading="lazy"
+                 onerror="this.hidden=true">
+
           </div>
 
-          <div class="pod-info">
-            <h3>Yearly Boy</h3>
-            <div class="pod-price">
-              $164.99
-              <small>per year</small>
-            </div>
-            <a class="pod-button" href="#yearly-boy">
-              MORE DETAILS
-            </a>
-          </div>
+          <h3>Photograph</h3>
+
+          <p>
+            A printed photograph featuring traditional vestuario.
+          </p>
 
         </article>
 
-        <!-- YEARLY BOY AND GIRL -->
+        <!-- ITEM 2 - COLORING SHEET -->
 
-        <article class="subscription-pod">
+        <article class="service-item">
 
-          <div class="pod-photo">
-            <img src="Service4.jpg"
-                 alt="Yearly Boy and Girl edition"
-                 onerror="this.style.display='none'">
-            <span class="photo-label">SERVICE 4 IMAGE</span>
-            <span class="saving">SAVE $84.01</span>
+          <div class="service-photo">
+
+            <span>COLORING SHEET IMAGE</span>
+
+            <img src="MailColoring.jpg"
+                 alt="Vestuario coloring sheet"
+                 loading="lazy"
+                 onerror="this.hidden=true">
+
           </div>
 
-          <div class="pod-info">
-            <h3>Yearly Boy &amp; Girl</h3>
-            <div class="pod-price">
-              $299.99
-              <small>per year</small>
-            </div>
-            <a class="pod-button" href="#yearly-both">
-              MORE DETAILS
-            </a>
-          </div>
+          <h3>Coloring Sheet</h3>
+
+          <p>
+            Explore the details of traditional regional clothing.
+          </p>
 
         </article>
 
-        <!-- YEARLY GIRL -->
+        <!-- ITEM 3 - STICKERS -->
 
-        <article class="subscription-pod">
+        <article class="service-item">
 
-          <div class="pod-photo">
-            <img src="Service5.jpg"
-                 alt="Yearly Girl edition"
-                 onerror="this.style.display='none'">
-            <span class="photo-label">SERVICE 5 IMAGE</span>
-            <span class="saving">SAVE $27.01</span>
+          <div class="service-photo">
+
+            <span>STICKERS IMAGE</span>
+
+            <img src="MailStickers.jpg"
+                 alt="Three vestuario stickers"
+                 loading="lazy"
+                 onerror="this.hidden=true">
+
           </div>
 
-          <div class="pod-info">
-            <h3>Yearly Girl</h3>
-            <div class="pod-price">
-              $164.99
-              <small>per year</small>
-            </div>
-            <a class="pod-button" href="#yearly-girl">
-              MORE DETAILS
-            </a>
+          <h3>3 Stickers</h3>
+
+          <p>
+            Three stickers inspired by traditional clothing.
+          </p>
+
+        </article>
+
+        <!-- ITEM 4 - POEM -->
+
+        <article class="service-item">
+
+          <div class="service-photo">
+
+            <span>POEM IMAGE</span>
+
+            <img src="MailPoem.jpg"
+                 alt="Small poem"
+                 loading="lazy"
+                 onerror="this.hidden=true">
+
           </div>
+
+          <h3>Small Poem</h3>
+
+          <p>
+            A little piece of cultural inspiration.
+          </p>
+
+        </article>
+
+        <!-- ITEM 5 - LETTER -->
+
+        <article class="service-item">
+
+          <div class="service-photo">
+
+            <span>LETTER IMAGE</span>
+
+            <img src="MailLetter.jpg"
+                 alt="Folklórico journey letter"
+                 loading="lazy"
+                 onerror="this.hidden=true">
+
+          </div>
+
+          <h3>Journey Letter</h3>
+
+          <p>
+            A personal story from my folklórico journey.
+          </p>
+
+        </article>
+
+        <!-- ITEM 6 - QR CODE -->
+
+        <article class="service-item">
+
+          <div class="service-photo">
+
+            <span>QR CODE IMAGE</span>
+
+            <img src="MailQR.jpg"
+                 alt="Performance QR code"
+                 loading="lazy"
+                 onerror="this.hidden=true">
+
+          </div>
+
+          <h3>Performance QR Code</h3>
+
+          <p>
+            Access performance content based on your subscription.
+          </p>
 
         </article>
 
@@ -621,173 +544,382 @@
 
   </section>
 
-  <!-- FIVE DETAIL SECTIONS -->
+  <!-- ========================================
+       ROW 3 - CHOOSE YOUR EDITION
+       WHITE BACKGROUND
+       ======================================== -->
 
-  <div class="details-area">
+  <section class="service-section">
 
-    <!-- MONTHLY BOY -->
+    <div class="service-wrap">
 
-    <section class="detail-row">
+      <h2 class="service-title">
+        Choose Your Edition
+      </h2>
 
-      <div class="detail-image">
-        <img src="Service1Detail.jpg"
-             alt="Monthly Boy details"
-             onerror="this.style.display='none'">
-        <span class="detail-placeholder">
-          SERVICE 1 DETAIL IMAGE
-        </span>
+      <div class="service-grid edition-grid">
+
+        <!-- BOY EDITION -->
+
+        <article class="service-item">
+
+          <div class="service-photo">
+
+            <span>BOY EDITION IMAGE</span>
+
+            <img src="Service1.jpg"
+                 alt="Boy Edition"
+                 loading="lazy"
+                 onerror="this.hidden=true">
+
+          </div>
+
+          <h3>Boy Edition</h3>
+
+          <p>
+            Explore traditional men's vestuarios
+            and regional culture.
+          </p>
+
+        </article>
+
+        <!-- GIRL EDITION -->
+
+        <article class="service-item">
+
+          <div class="service-photo">
+
+            <span>GIRL EDITION IMAGE</span>
+
+            <img src="Service2.jpg"
+                 alt="Girl Edition"
+                 loading="lazy"
+                 onerror="this.hidden=true">
+
+          </div>
+
+          <h3>Girl Edition</h3>
+
+          <p>
+            Explore traditional women's vestuarios
+            and regional culture.
+          </p>
+
+        </article>
+
+        <!-- BOY AND GIRL EDITION -->
+
+        <article class="service-item">
+
+          <div class="service-photo">
+
+            <span>BOY AND GIRL EDITION IMAGE</span>
+
+            <img src="Service4.jpg"
+                 alt="Boy and Girl Edition"
+                 loading="lazy"
+                 onerror="this.hidden=true">
+
+          </div>
+
+          <h3>Boy &amp; Girl Edition</h3>
+
+          <p>
+            Discover both vestuario collections.
+            Available with semi-annual and annual plans.
+          </p>
+
+        </article>
+
       </div>
 
-      <div class="detail-copy">
-        <h2 id="monthly-boy">Monthly Boy</h2>
-        <div class="detail-price">$16.00 / month</div>
+    </div>
+
+  </section>
+
+  <!-- ========================================
+       ROW 4 - CHOOSE YOUR JOURNEY
+       CREAM BACKGROUND
+       ======================================== -->
+
+  <section class="service-section cream">
+
+    <div class="service-wrap">
+
+      <h2 class="service-title">
+        Choose Your Journey
+      </h2>
+
+      <div class="service-grid plan-grid">
+
+        <!-- MONTHLY SUBSCRIPTION -->
+
+        <article class="service-plan">
+
+          <h3>Monthly</h3>
+
+          <p>1 Month</p>
+
+          <div class="service-price">
+            $16.00 / month
+          </div>
+
+          <ul>
+            <li>Monthly mail collection</li>
+            <li>Short performance clip</li>
+            <li>Boy or Girl Edition</li>
+          </ul>
+
+          <a class="service-cta" href="contact.html">
+            View Subscription Options
+          </a>
+
+        </article>
+
+        <!-- SEMI-ANNUAL SUBSCRIPTION -->
+
+        <article class="service-plan">
+
+          <h3>Semi-Annual</h3>
+
+          <p>6 Months</p>
+
+          <div class="service-price">
+            Pricing Coming Soon
+          </div>
+
+          <ul>
+            <li>Monthly mail collection</li>
+            <li>Full performance video</li>
+            <li>Boy, Girl or Both Editions</li>
+          </ul>
+
+          <a class="service-cta" href="contact.html">
+            View Subscription Options
+          </a>
+
+        </article>
+
+        <!-- ANNUAL SUBSCRIPTION -->
+
+        <article class="service-plan">
+
+          <h3>Annual</h3>
+
+          <p>12 Months</p>
+
+          <div class="service-price">
+            From $164.99 / year
+          </div>
+
+          <ul>
+            <li>Monthly mail collection</li>
+            <li>Full performance video</li>
+            <li>Additional bonus performance clip</li>
+            <li>Boy, Girl or Both Editions</li>
+          </ul>
+
+          <p>
+            Boy &amp; Girl: $299.99 / year
+          </p>
+
+          <a class="service-cta" href="contact.html">
+            View Subscription Options
+          </a>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ========================================
+       ROW 5 - A NEW STATE, A NEW STORY
+       WHITE BACKGROUND
+       ======================================== -->
+
+  <section class="service-section">
+
+    <div class="service-wrap culture-grid">
+
+      <div class="service-photo">
+
+        <span>CULTURAL EXPERIENCE IMAGE</span>
+
+        <img src="ServiceCulture.jpg"
+             alt="Mexican regional traditions"
+             loading="lazy"
+             onerror="this.hidden=true">
+
+      </div>
+
+      <div class="culture-copy">
+
+        <h2 class="service-title">
+          A New State, A New Story
+        </h2>
+
         <p>
-          Receive a monthly letter celebrating the boy edition
-          of my folklórico journey, with photographs, stories,
-          and creative surprises inspired by Mexican traditions.
+          Mexico is home to many distinct cultures and
+          traditions. Each month, discover the clothing,
+          dances and stories of a featured Mexican state
+          through my folklórico journey.
         </p>
-        <a href="contact.html" class="purchase-button">
-          PURCHASE NOW
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ========================================
+       ROW 6 - FREQUENTLY ASKED QUESTIONS
+       CREAM BACKGROUND
+       ======================================== -->
+
+  <section class="service-section cream">
+
+    <div class="service-wrap">
+
+      <h2 class="service-title">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="service-faq">
+
+        <!-- QUESTION 1 -->
+
+        <details>
+
+          <summary>
+            What is the difference between editions?
+          </summary>
+
+          <p>
+            The Boy Edition focuses on men's traditional
+            vestuarios, the Girl Edition on women's
+            traditional vestuarios, and the combined
+            edition features both.
+          </p>
+
+        </details>
+
+        <!-- QUESTION 2 -->
+
+        <details>
+
+          <summary>
+            How do I access my performance video?
+          </summary>
+
+          <p>
+            Scan the QR code included in your envelope.
+            Your subscription plan determines the type
+            of performance content you receive.
+          </p>
+
+        </details>
+
+        <!-- QUESTION 3 -->
+
+        <details>
+
+          <summary>
+            When will my letter be shipped?
+          </summary>
+
+          <p>
+            Shipping dates and delivery details will
+            be announced before subscriptions open.
+          </p>
+
+        </details>
+
+        <!-- QUESTION 4 -->
+
+        <details>
+
+          <summary>
+            Can I purchase a subscription as a gift?
+          </summary>
+
+          <p>
+            Gift subscription details are coming soon.
+          </p>
+
+        </details>
+
+        <!-- QUESTION 5 -->
+
+        <details>
+
+          <summary>
+            How do renewals and cancellations work?
+          </summary>
+
+          <p>
+            Renewal and cancellation terms will be
+            provided before checkout.
+          </p>
+
+        </details>
+
+      </div>
+
+      <!-- FINAL SUBSCRIBE BUTTON -->
+
+      <div class="service-center">
+
+        <a class="service-cta" href="contact.html">
+          Begin Your Journey — Subscribe Now
         </a>
+
       </div>
 
-    </section>
+    </div>
 
-    <!-- MONTHLY GIRL -->
-
-    <section class="detail-row reverse">
-
-      <div class="detail-image">
-        <img src="Service2Detail.jpg"
-             alt="Monthly Girl details"
-             onerror="this.style.display='none'">
-        <span class="detail-placeholder">
-          SERVICE 2 DETAIL IMAGE
-        </span>
-      </div>
-
-      <div class="detail-copy">
-        <h2 id="monthly-girl">Monthly Girl</h2>
-        <div class="detail-price">$16.00 / month</div>
-        <p>
-          Explore a monthly girl-themed edition featuring
-          folklórico-inspired stories, imagery, and cultural
-          details delivered through the mail.
-        </p>
-        <a href="contact.html" class="purchase-button">
-          PURCHASE NOW
-        </a>
-      </div>
-
-    </section>
-
-    <!-- YEARLY BOY -->
-
-    <section class="detail-row">
-
-      <div class="detail-image">
-        <img src="Service3Detail.jpg"
-             alt="Yearly Boy details"
-             onerror="this.style.display='none'">
-        <span class="detail-placeholder">
-          SERVICE 3 DETAIL IMAGE
-        </span>
-      </div>
-
-      <div class="detail-copy">
-        <h2 id="yearly-boy">Yearly Boy</h2>
-        <div class="detail-price">$164.99 / year</div>
-        <p>
-          Enjoy twelve monthly Boy editions with one annual
-          subscription. Save $27.01 compared with twelve
-          separate $16 monthly payments.
-        </p>
-        <a href="contact.html" class="purchase-button">
-          PURCHASE NOW
-        </a>
-      </div>
-
-    </section>
-
-    <!-- YEARLY BOY AND GIRL -->
-
-    <section class="detail-row reverse">
-
-      <div class="detail-image">
-        <img src="Service4Detail.jpg"
-             alt="Yearly Boy and Girl details"
-             onerror="this.style.display='none'">
-        <span class="detail-placeholder">
-          SERVICE 4 DETAIL IMAGE
-        </span>
-      </div>
-
-      <div class="detail-copy">
-        <h2 id="yearly-both">Yearly Boy &amp; Girl</h2>
-        <div class="detail-price">$299.99 / year</div>
-        <p>
-          Enjoy both Boy and Girl editions throughout the year.
-          Save $84.01 compared with purchasing both editions
-          separately each month.
-        </p>
-        <a href="contact.html" class="purchase-button">
-          PURCHASE NOW
-        </a>
-      </div>
-
-    </section>
-
-    <!-- YEARLY GIRL -->
-
-    <section class="detail-row">
-
-      <div class="detail-image">
-        <img src="Service5Detail.jpg"
-             alt="Yearly Girl details"
-             onerror="this.style.display='none'">
-        <span class="detail-placeholder">
-          SERVICE 5 DETAIL IMAGE
-        </span>
-      </div>
-
-      <div class="detail-copy">
-        <h2 id="yearly-girl">Yearly Girl</h2>
-        <div class="detail-price">$164.99 / year</div>
-        <p>
-          Enjoy twelve monthly Girl editions with one annual
-          subscription. Save $27.01 compared with twelve
-          separate $16 monthly payments.
-        </p>
-        <a href="contact.html" class="purchase-button">
-          PURCHASE NOW
-        </a>
-      </div>
-
-    </section>
-
-  </div>
+  </section>
 
 </main>
 
-<!-- FOOTER -->
+<!-- ========================================
+     FOOTER AND SOCIAL MEDIA
+     ======================================== -->
 
 <footer>
 
   <div class="social-links">
 
+    <!-- FACEBOOK -->
+
     <a href="https://facebook.com/" aria-label="Facebook">
+
       <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+
       <span>Facebook</span>
+
     </a>
 
-    <a href="https://www.tiktok.com/@angelvenegas76o?_r=1&_t=ZP-9Bm26vwXAb8" aria-label="Instagram">
+    <!-- INSTAGRAM -->
+
+    <a href="#" aria-label="Instagram">
+
       <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+
       <span>Instagram</span>
+
     </a>
 
-    <a href="https://www.tiktok.com/@angelvenegas76o?_r=1&_t=ZP-9Bm26vwXAb8" aria-label="TikTok">
+    <!-- TIKTOK -->
+
+    <a href="https://www.tiktok.com/@angelvenegas76o" aria-label="TikTok">
+
       <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+
       <span>TikTok</span>
+
     </a>
 
   </div>
@@ -798,55 +930,9 @@
 
 </footer>
 
-<!-- Optional shared scroll effects -->
+<!-- SHARED SCROLL EFFECTS -->
+
 <script src="scroll-effects.js" defer></script>
-
-<!-- SMOOTH SCROLL TO DETAIL HEADINGS -->
-
-<script>
-document.querySelectorAll('.pod-button[href^="#"]')
-  .forEach(link => {
-
-    link.addEventListener('click', event => {
-
-      const heading = document.querySelector(
-        link.getAttribute('href')
-      );
-
-      if (!heading) return;
-
-      event.preventDefault();
-
-      const header = document.querySelector('header');
-
-      const offset = (
-        header ? header.getBoundingClientRect().height : 0
-      ) + 20;
-
-      const destination =
-        heading.getBoundingClientRect().top
-        + window.scrollY
-        - offset;
-
-      const reducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches;
-
-      window.scrollTo({
-        top: Math.max(0, destination),
-        behavior: reducedMotion ? 'auto' : 'smooth'
-      });
-
-      history.replaceState(
-        null,
-        '',
-        link.getAttribute('href')
-      );
-
-    });
-
-  });
-</script>
 
 </body>
 </html>
