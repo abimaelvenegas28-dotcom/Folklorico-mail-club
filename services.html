@@ -92,7 +92,7 @@
 }
 
 /* ========================================
-   ROW 1 - INTRODUCTION BANNER
+   ROW 1 - INTRODUCTION
    ======================================== */
 
 .service-banner {
@@ -100,7 +100,7 @@
 }
 
 /* ========================================
-   ROW 2 AND 3 - CONTENTS AND EDITIONS
+   ROW 2 - ENVELOPE CONTENTS
    ======================================== */
 
 .service-item {
@@ -108,15 +108,13 @@
   min-width: 0;
 }
 
-.service-item h3,
-.service-plan h3 {
+.service-item h3 {
   font-size: 23px;
   font-weight: normal;
   margin: 16px 0 10px;
 }
 
 .service-item p,
-.service-plan p,
 .culture-copy p {
   color: #76695f;
   line-height: 1.7;
@@ -128,38 +126,97 @@
 }
 
 /* ========================================
-   ROW 4 - SUBSCRIPTION PLANS
+   ROW 3 - CHOOSE YOUR EDITION
    ======================================== */
 
-.service-plan {
-  background: #ffffff;
-  border: 1px solid #E9D5B5;
-  border-radius: 20px;
-  padding: 24px;
+.edition-picker {
+  border: 0;
+  padding: 0;
+  margin: 0 0 30px;
   display: flex;
-  flex-direction: column;
-  text-align: center;
-  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px 32px;
 }
 
-.service-plan h3 {
+.edition-picker label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  padding: 8px;
+  font-size: 18px;
+}
+
+.edition-picker input {
+  accent-color: #69432e;
+  width: 19px;
+  height: 19px;
+  cursor: pointer;
+}
+
+/* SUBSCRIPTION CARDS */
+
+.journey-grid {
+  align-items: stretch;
+}
+
+.journey-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+  min-width: 0;
+}
+
+.journey-card .service-photo {
+  border: 1px solid #C8A989;
+}
+
+/* PRICE INSIDE IMAGE BOX */
+
+.journey-card .price-overlay {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  background: #69432e;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 14px 6px;
+  z-index: 1;
+}
+
+.price-overlay strong {
+  display: block;
+  font-size: clamp(22px, 3vw, 34px);
+}
+
+.price-overlay small {
+  font-size: 13px;
+}
+
+/* INFORMATION BELOW IMAGE */
+
+.journey-card h3 {
+  font-size: 24px;
+  font-weight: normal;
   margin: 0;
 }
 
-.service-price {
-  font-size: 26px;
-  color: #69432e;
-}
-
-.service-plan ul {
+.journey-card ul {
   list-style: none;
-  line-height: 1.7;
+  padding: 14px 0 0;
+  margin: 0;
+  border-top: 1px solid #C8A989;
+  line-height: 1.8;
   color: #76695f;
-  font-size: 15px;
 }
 
-.service-plan li {
-  padding: 5px 0;
+.journey-saving {
+  min-height: 24px;
+  color: #69432e;
+  font-weight: bold;
 }
 
 /* SUBSCRIBE BUTTONS */
@@ -183,12 +240,12 @@
   background: #B77A53;
 }
 
-.service-plan .service-cta {
+.journey-card .service-cta {
   margin-top: auto;
 }
 
 /* ========================================
-   ROW 5 - CULTURAL EXPERIENCE
+   ROW 4 - CULTURAL EXPERIENCE
    ======================================== */
 
 .culture-grid {
@@ -203,7 +260,7 @@
 }
 
 /* ========================================
-   ROW 6 - FREQUENTLY ASKED QUESTIONS
+   ROW 5 - FREQUENTLY ASKED QUESTIONS
    ======================================== */
 
 .service-faq {
@@ -243,16 +300,6 @@
     gap: 14px;
   }
 
-  .plan-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .service-plan {
-    max-width: 480px;
-    width: 100%;
-    margin: auto;
-  }
-
   .culture-grid {
     gap: 24px;
   }
@@ -263,6 +310,32 @@
 
   .service-item p {
     font-size: 14px;
+  }
+
+}
+
+/* ========================================
+   MOBILE SUBSCRIPTION CARDS
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  .journey-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .journey-card {
+    max-width: 360px;
+    width: 100%;
+    margin: auto;
+  }
+
+  .edition-picker {
+    gap: 4px 12px;
+  }
+
+  .edition-picker label {
+    font-size: 15px;
   }
 
 }
@@ -279,15 +352,6 @@
 
   .envelope-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .edition-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .edition-grid .service-photo {
-    max-width: 240px;
-    margin: auto;
   }
 
   .culture-grid {
@@ -352,7 +416,6 @@
 
   <!-- ========================================
        ROW 1 - OUR SERVICES
-       WHITE BACKGROUND
        ======================================== -->
 
   <section class="service-section">
@@ -382,7 +445,6 @@
 
   <!-- ========================================
        ROW 2 - WHAT'S INSIDE YOUR ENVELOPE
-       CREAM BACKGROUND
        ======================================== -->
 
   <section class="service-section cream">
@@ -400,7 +462,7 @@
 
       <div class="service-grid envelope-grid">
 
-        <!-- ITEM 1 - PHOTOGRAPH -->
+        <!-- PHOTOGRAPH -->
 
         <article class="service-item">
 
@@ -423,7 +485,7 @@
 
         </article>
 
-        <!-- ITEM 2 - COLORING SHEET -->
+        <!-- COLORING SHEET -->
 
         <article class="service-item">
 
@@ -446,7 +508,7 @@
 
         </article>
 
-        <!-- ITEM 3 - STICKERS -->
+        <!-- STICKERS -->
 
         <article class="service-item">
 
@@ -469,7 +531,7 @@
 
         </article>
 
-        <!-- ITEM 4 - POEM -->
+        <!-- POEM -->
 
         <article class="service-item">
 
@@ -492,7 +554,7 @@
 
         </article>
 
-        <!-- ITEM 5 - LETTER -->
+        <!-- JOURNEY LETTER -->
 
         <article class="service-item">
 
@@ -515,7 +577,7 @@
 
         </article>
 
-        <!-- ITEM 6 - QR CODE -->
+        <!-- QR CODE -->
 
         <article class="service-item">
 
@@ -524,16 +586,16 @@
             <span>QR CODE IMAGE</span>
 
             <img src="MailQR.jpg"
-                 alt="Performance QR code"
+                 alt="Short folklórico film QR code"
                  loading="lazy"
                  onerror="this.hidden=true">
 
           </div>
 
-          <h3>Performance QR Code</h3>
+          <h3>Short Film QR Code</h3>
 
           <p>
-            Access performance content based on your subscription.
+            Scan your QR code to discover a short folklórico film.
           </p>
 
         </article>
@@ -546,10 +608,10 @@
 
   <!-- ========================================
        ROW 3 - CHOOSE YOUR EDITION
-       WHITE BACKGROUND
+       INTERACTIVE SUBSCRIPTION SECTION
        ======================================== -->
 
-  <section class="service-section">
+  <section class="service-section" id="choose-edition">
 
     <div class="service-wrap">
 
@@ -557,190 +619,226 @@
         Choose Your Edition
       </h2>
 
-      <div class="service-grid edition-grid">
+      <p class="service-intro">
+        Select an edition to explore your subscription options.
+      </p>
 
-        <!-- BOY EDITION -->
+      <!-- CLICKABLE EDITION CIRCLES -->
 
-        <article class="service-item">
+      <fieldset class="edition-picker"
+                aria-label="Choose your edition">
+
+        <label>
+          <input type="radio"
+                 name="edition"
+                 value="boy"
+                 checked>
+          Boy
+        </label>
+
+        <label>
+          <input type="radio"
+                 name="edition"
+                 value="both">
+          Boy &amp; Girl
+        </label>
+
+        <label>
+          <input type="radio"
+                 name="edition"
+                 value="girl">
+          Girl
+        </label>
+
+      </fieldset>
+
+      <!-- CHANGING EDITION DESCRIPTION -->
+
+      <p class="service-intro"
+         id="edition-description"
+         aria-live="polite">
+
+        Explore traditional men’s vestuarios and regional culture.
+
+      </p>
+
+      <!-- THREE SUBSCRIPTION BOXES -->
+
+      <div class="service-grid journey-grid"
+           id="journey-plans"
+           aria-live="polite">
+
+        <!-- =================================
+             MONTHLY SUBSCRIPTION
+             ================================= -->
+
+        <article class="journey-card"
+                 data-plan="monthly">
 
           <div class="service-photo">
 
-            <span>BOY EDITION IMAGE</span>
+            <span class="journey-placeholder">
+              Boy — Monthly Photograph
+            </span>
 
             <img src="Service1.jpg"
-                 alt="Boy Edition"
-                 loading="lazy"
+                 alt="Boy Monthly Edition"
                  onerror="this.hidden=true">
 
-          </div>
+            <div class="price-overlay">
 
-          <h3>Boy Edition</h3>
+              <strong>$16.00</strong>
 
-          <p>
-            Explore traditional men's vestuarios
-            and regional culture.
-          </p>
+              <small>per month</small>
 
-        </article>
-
-        <!-- GIRL EDITION -->
-
-        <article class="service-item">
-
-          <div class="service-photo">
-
-            <span>GIRL EDITION IMAGE</span>
-
-            <img src="Service2.jpg"
-                 alt="Girl Edition"
-                 loading="lazy"
-                 onerror="this.hidden=true">
+            </div>
 
           </div>
-
-          <h3>Girl Edition</h3>
-
-          <p>
-            Explore traditional women's vestuarios
-            and regional culture.
-          </p>
-
-        </article>
-
-        <!-- BOY AND GIRL EDITION -->
-
-        <article class="service-item">
-
-          <div class="service-photo">
-
-            <span>BOY AND GIRL EDITION IMAGE</span>
-
-            <img src="Service4.jpg"
-                 alt="Boy and Girl Edition"
-                 loading="lazy"
-                 onerror="this.hidden=true">
-
-          </div>
-
-          <h3>Boy &amp; Girl Edition</h3>
-
-          <p>
-            Discover both vestuario collections.
-            Available with semi-annual and annual plans.
-          </p>
-
-        </article>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- ========================================
-       ROW 4 - CHOOSE YOUR JOURNEY
-       CREAM BACKGROUND
-       ======================================== -->
-
-  <section class="service-section cream">
-
-    <div class="service-wrap">
-
-      <h2 class="service-title">
-        Choose Your Journey
-      </h2>
-
-      <div class="service-grid plan-grid">
-
-        <!-- MONTHLY SUBSCRIPTION -->
-
-        <article class="service-plan">
 
           <h3>Monthly</h3>
 
-          <p>1 Month</p>
-
-          <div class="service-price">
-            $16.00 / month
-          </div>
+          <p>1 Month of Mail</p>
 
           <ul>
+
             <li>Monthly mail collection</li>
-            <li>Short performance clip</li>
-            <li>Boy or Girl Edition</li>
+
+            <li>Short folklórico film</li>
+
           </ul>
 
-          <a class="service-cta" href="contact.html">
-            View Subscription Options
-          </a>
-
-        </article>
-
-        <!-- SEMI-ANNUAL SUBSCRIPTION -->
-
-        <article class="service-plan">
-
-          <h3>Semi-Annual</h3>
-
-          <p>6 Months</p>
-
-          <div class="service-price">
-            Pricing Coming Soon
-          </div>
-
-          <ul>
-            <li>Monthly mail collection</li>
-            <li>Full performance video</li>
-            <li>Boy, Girl or Both Editions</li>
-          </ul>
-
-          <a class="service-cta" href="contact.html">
-            View Subscription Options
-          </a>
-
-        </article>
-
-        <!-- ANNUAL SUBSCRIPTION -->
-
-        <article class="service-plan">
-
-          <h3>Annual</h3>
-
-          <p>12 Months</p>
-
-          <div class="service-price">
-            From $164.99 / year
-          </div>
-
-          <ul>
-            <li>Monthly mail collection</li>
-            <li>Full performance video</li>
-            <li>Additional bonus performance clip</li>
-            <li>Boy, Girl or Both Editions</li>
-          </ul>
-
-          <p>
-            Boy &amp; Girl: $299.99 / year
+          <p class="journey-saving">
+            Regular price
           </p>
 
           <a class="service-cta" href="contact.html">
-            View Subscription Options
+            Select Plan
+          </a>
+
+        </article>
+
+        <!-- =================================
+             SEMI-ANNUAL SUBSCRIPTION
+             ================================= -->
+
+        <article class="journey-card"
+                 data-plan="semiannual">
+
+          <div class="service-photo">
+
+            <span class="journey-placeholder">
+              Boy — Semi-Annual Photograph
+            </span>
+
+            <img src="ServiceBoySemi.jpg"
+                 alt="Boy Semi-Annual Edition"
+                 onerror="this.hidden=true">
+
+            <div class="price-overlay">
+
+              <strong>$89.99</strong>
+
+              <small>per 6 months</small>
+
+            </div>
+
+          </div>
+
+          <h3>Semi-Annual</h3>
+
+          <p>6 Months of Mail</p>
+
+          <ul>
+
+            <li>Monthly mail collection</li>
+
+            <li>Short folklórico film</li>
+
+            <li>Exclusive bonus</li>
+
+          </ul>
+
+          <p class="journey-saving">
+            Save $6.01
+          </p>
+
+          <a class="service-cta" href="contact.html">
+            Select Plan
+          </a>
+
+        </article>
+
+        <!-- =================================
+             ANNUAL SUBSCRIPTION
+             ================================= -->
+
+        <article class="journey-card"
+                 data-plan="annual">
+
+          <div class="service-photo">
+
+            <span class="journey-placeholder">
+              Boy — Annual Photograph
+            </span>
+
+            <img src="Service3.jpg"
+                 alt="Boy Annual Edition"
+                 onerror="this.hidden=true">
+
+            <div class="price-overlay">
+
+              <strong>$164.99</strong>
+
+              <small>per year</small>
+
+            </div>
+
+          </div>
+
+          <h3>Annual</h3>
+
+          <p>12 Months of Mail</p>
+
+          <ul>
+
+            <li>Monthly mail collection</li>
+
+            <li>Short folklórico film</li>
+
+            <li>Exclusive bonus</li>
+
+          </ul>
+
+          <p class="journey-saving">
+            Save $27.01
+          </p>
+
+          <a class="service-cta" href="contact.html">
+            Select Plan
           </a>
 
         </article>
 
       </div>
 
+      <p class="service-intro"
+         style="margin-top:24px; margin-bottom:0; font-size:13px;">
+
+        Longer-plan savings are compared with the selected
+        edition’s monthly price. Monthly bundle savings are
+        compared with two individual editions.
+
+      </p>
+
     </div>
 
   </section>
 
   <!-- ========================================
-       ROW 5 - A NEW STATE, A NEW STORY
-       WHITE BACKGROUND
+       ROW 4 - A NEW STATE, A NEW STORY
        ======================================== -->
 
-  <section class="service-section">
+  <section class="service-section cream">
 
     <div class="service-wrap culture-grid">
 
@@ -762,10 +860,9 @@
         </h2>
 
         <p>
-          Mexico is home to many distinct cultures and
-          traditions. Each month, discover the clothing,
-          dances and stories of a featured Mexican state
-          through my folklórico journey.
+          Mexico is home to many distinct cultures and traditions.
+          Each month, discover the clothing, dances and stories
+          of a featured Mexican state through my folklórico journey.
         </p>
 
       </div>
@@ -775,11 +872,10 @@
   </section>
 
   <!-- ========================================
-       ROW 6 - FREQUENTLY ASKED QUESTIONS
-       CREAM BACKGROUND
+       ROW 5 - FREQUENTLY ASKED QUESTIONS
        ======================================== -->
 
-  <section class="service-section cream">
+  <section class="service-section">
 
     <div class="service-wrap">
 
@@ -811,13 +907,13 @@
         <details>
 
           <summary>
-            How do I access my performance video?
+            How do I access my short folklórico film?
           </summary>
 
           <p>
             Scan the QR code included in your envelope.
-            Your subscription plan determines the type
-            of performance content you receive.
+            Every subscription includes access to a short
+            folklórico film.
           </p>
 
         </details>
@@ -831,8 +927,8 @@
           </summary>
 
           <p>
-            Shipping dates and delivery details will
-            be announced before subscriptions open.
+            Shipping dates and delivery details will be
+            announced before subscriptions open.
           </p>
 
         </details>
@@ -914,7 +1010,8 @@
 
     <!-- TIKTOK -->
 
-    <a href="https://www.tiktok.com/@angelvenegas76o" aria-label="TikTok">
+    <a href="https://www.tiktok.com/@angelvenegas76o"
+       aria-label="TikTok">
 
       <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
 
@@ -933,6 +1030,209 @@
 <!-- SHARED SCROLL EFFECTS -->
 
 <script src="scroll-effects.js" defer></script>
+
+<!-- ========================================
+     INTERACTIVE EDITION SELECTOR
+     ======================================== -->
+
+<script>
+
+/* EDITION PRICES AND IMAGE FILENAMES
+
+   Prices are written in cents.
+   Example: 1600 = $16.00
+
+*/
+
+const editions = {
+
+  /* BOY EDITION */
+
+  boy: {
+
+    name: "Boy",
+
+    description:
+      "Explore traditional men's vestuarios and regional culture.",
+
+    prices: [
+      1600,
+      8999,
+      16499
+    ],
+
+    images: [
+      "Service1.jpg",
+      "ServiceBoySemi.jpg",
+      "Service3.jpg"
+    ]
+
+  },
+
+  /* GIRL EDITION */
+
+  girl: {
+
+    name: "Girl",
+
+    description:
+      "Explore traditional women's vestuarios and regional culture.",
+
+    prices: [
+      1600,
+      8999,
+      16499
+    ],
+
+    images: [
+      "Service2.jpg",
+      "ServiceGirlSemi.jpg",
+      "Service5.jpg"
+    ]
+
+  },
+
+  /* BOY AND GIRL EDITION */
+
+  both: {
+
+    name: "Boy & Girl",
+
+    description:
+      "Discover both traditional vestuario collections.",
+
+    prices: [
+      2999,
+      16999,
+      29999
+    ],
+
+    images: [
+      "ServiceBothMonthly.jpg",
+      "ServiceBothSemi.jpg",
+      "Service4.jpg"
+    ]
+
+  }
+
+};
+
+/* FORMAT PRICES */
+
+const money = cents =>
+  "$" + (cents / 100).toFixed(2);
+
+/* UPDATE SELECTED EDITION */
+
+function updateEdition() {
+
+  const key = document.querySelector(
+    'input[name="edition"]:checked'
+  ).value;
+
+  const edition = editions[key];
+
+  /* CHANGE EDITION DESCRIPTION */
+
+  document.getElementById(
+    "edition-description"
+  ).textContent = edition.description;
+
+  /* UPDATE ALL THREE SUBSCRIPTION CARDS */
+
+  document.querySelectorAll(
+    ".journey-card"
+  ).forEach((card, i) => {
+
+    const name = card.querySelector("h3").textContent;
+
+    const img = card.querySelector("img");
+
+    const label = edition.name + " — " + name;
+
+    /* UPDATE IMAGE PLACEHOLDER */
+
+    card.querySelector(
+      ".journey-placeholder"
+    ).textContent = label + " Photograph";
+
+    /* UPDATE IMAGE */
+
+    img.alt = label;
+
+    if (img.getAttribute("src") !== edition.images[i]) {
+
+      img.hidden = false;
+
+      img.src = edition.images[i];
+
+    }
+
+    /* UPDATE PRICE */
+
+    card.querySelector(
+      ".price-overlay strong"
+    ).textContent = money(edition.prices[i]);
+
+    /* CALCULATE SAVINGS */
+
+    const months = [1, 6, 12][i];
+
+    let savings = 0;
+
+    if (i === 0) {
+
+      if (key === "both") {
+
+        savings = 3200 - edition.prices[0];
+
+      }
+
+    } else {
+
+      savings =
+        edition.prices[0] * months - edition.prices[i];
+
+    }
+
+    /* UPDATE SAVINGS TEXT */
+
+    card.querySelector(
+      ".journey-saving"
+    ).textContent = savings > 0
+      ? "Save " + money(savings)
+      : "Regular price";
+
+    /* SEND SELECTED PLAN TO SUBSCRIBE PAGE */
+
+    card.querySelector("a").href =
+      "contact.html?edition=" +
+      key +
+      "&plan=" +
+      card.dataset.plan;
+
+  });
+
+}
+
+/* DETECT WHEN CUSTOMER SELECTS AN EDITION */
+
+document.querySelectorAll(
+  'input[name="edition"]'
+).forEach(input => {
+
+  input.addEventListener(
+    "change",
+    updateEdition
+  );
+
+});
+
+/* INITIALIZE PAGE */
+
+updateEdition();
+
+</script>
 
 </body>
 </html>
