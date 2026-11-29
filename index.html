@@ -136,8 +136,14 @@
       width: 100%;
     }
 
-    .feature-card .media-placeholder {
+    /* THREE COLUMN IMAGE SIZES */
+
+    .feature-card .media-placeholder,
+    .feature-card .media-frame img {
+      display: block;
+      width: 100%;
       aspect-ratio: 4 / 5;
+      object-fit: cover;
     }
 
     .feature-card h3 {
@@ -302,10 +308,10 @@
     </div>
 
       <nav class="navigation" aria-label="Main navigation">
-  <a href="index.html">HOME</a>
-  <a href="about-gallery.html">ABOUT ME/GALLERY</a>
-  <a href="services.html">SERVICES</a>
-  <a href="contact.html">SUBSCRIBE</a>
+        <a href="index.html">HOME</a>
+        <a href="about-gallery.html">ABOUT ME/GALLERY</a>
+        <a href="services.html">SERVICES</a>
+        <a href="contact.html">SUBSCRIBE</a>
       </nav>
 
   </header>
@@ -368,10 +374,10 @@ Curious to learn more? Explore my page and discover the beauty of Mexico's uniqu
 
         <article class="feature-card">
 
+          <!-- INSERT FIRST COLUMN IMAGE HERE -->
+
           <div class="media-frame">
-            <div class="media-placeholder">
-              IMAGE 2
-            </div>
+            <img src="Home2.jpg" alt="My Story">
           </div>
 
           <h3>My Story</h3>
@@ -392,10 +398,10 @@ Curious to learn more? Explore my page and discover the beauty of Mexico's uniqu
 
         <article class="feature-card">
 
+          <!-- INSERT SECOND COLUMN IMAGE HERE -->
+
           <div class="media-frame">
-            <div class="media-placeholder">
-              IMAGE 3
-            </div>
+            <img src="Home3.jpg" alt="Inside the Mail">
           </div>
 
           <h3>Inside the Mail</h3>
@@ -416,10 +422,10 @@ Curious to learn more? Explore my page and discover the beauty of Mexico's uniqu
 
         <article class="feature-card">
 
+          <!-- INSERT THIRD COLUMN IMAGE HERE -->
+
           <div class="media-frame">
-            <div class="media-placeholder">
-              IMAGE 4
-            </div>
+            <img src="Home4.jpg" alt="Join the Club">
           </div>
 
           <h3>Join the Club</h3>
