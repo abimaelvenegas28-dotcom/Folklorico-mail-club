@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subscriber | Folklórico Mail</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+.subscriber-page{background:white;color:#69432E;padding:40px 20px 70px;}
+.subscriber-container{max-width:960px;margin:auto;}
+.subscriber-intro{text-align:center;padding:35px 0 45px;}
+.subscriber-intro h2{font-size:clamp(30px,5vw,48px);font-weight:normal;margin:12px 0;}
+.subscriber-intro p{line-height:1.6;}
+.subscriber-eyebrow{font-size:12px;letter-spacing:3px;}
+.subscribe-step{border:0;border-bottom:1px solid #E9D5B5;padding:25px 0 35px;margin:0 0 25px;min-width:0;}
+.subscribe-step legend{font-size:24px;padding:0 0 12px;}
+.subscribe-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.subscribe-option{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:2px solid #E9D5B5;border-radius:14px;padding:18px 10px;text-align:center;cursor:pointer;overflow:hidden;}
+.subscribe-option:has(input:checked){background:#F7EEDC;border-color:#69432E;}
+.subscribe-option input{accent-color:#69432E;width:19px;height:19px;}
+.subscribe-option img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:9px;background:#E9D5B5;}
+.subscribe-option strong{font-size:18px;}
+.subscribe-option small{font-size:13px;}
+.order-summary{background:#F7EEDC;padding:28px;border-radius:16px;}
+.order-summary h3{font-size:23px;margin:0 0 20px;}
+.order-line{display:flex;justify-content:space-between;gap:15px;padding:10px 0;}
+.order-total{border-top:1px solid #CDB396;margin-top:12px;padding-top:20px;align-items:center;}
+.order-total strong{font-size:30px;}
+.checkout-button{display:block;width:100%;padding:16px;border:0;border-radius:9px;background:#69432E;color:white;font:inherit;letter-spacing:1px;margin-top:20px;}
+.checkout-button:disabled{opacity:.65;cursor:not-allowed;}
+.checkout-note{text-align:center;font-size:13px;margin:14px 0 0;line-height:1.5;}
+@media(max-width:600px){.subscriber-page{padding-inline:16px;}.subscribe-grid{gap:8px;}.subscribe-option{padding:10px 5px;}.subscribe-option strong{font-size:14px;}.subscribe-option small{font-size:11px;}.order-summary{padding:18px;}.subscribe-step legend{font-size:21px;}}
+</style>
+</head>
+<body>
+<header>
+<div class="header-top">
+<a href="index.html" class="logo" aria-label="Home"><img src="Logo.png" alt="Frijolito Lito logo"></a>
+<div class="header-title"><h1>FOLKLÓRICO MAIL</h1><p>Heritage delivered with love</p></div>
+</div>
+<nav class="navigation" aria-label="Main navigation">
+<a href="index.html">HOME</a><a href="about-gallery.html">ABOUT ME/GALLERY</a><a href="services.html">SERVICES</a><a href="subscriber.html" aria-current="page">SUBSCRIBE</a>
+</nav>
+</header>
+<main class="subscriber-page">
+<div class="subscriber-container">
+<section class="subscriber-intro"><p class="subscriber-eyebrow">YOUR FOLKLÓRICO MAIL CLUB</p><h2>Begin Your Journey</h2><p>Create your own folklórico mail experience.</p></section>
+<form id="subscription-form">
+<fieldset class="subscribe-step"><legend>01. Choose your subscription</legend>
+<div class="subscribe-grid">
+<label class="subscribe-option"><input type="radio" name="plan" value="monthly" checked><strong>Monthly</strong><small>1 month</small></label>
+<label class="subscribe-option"><input type="radio" name="plan" value="semiannual"><strong>Semi-Annual</strong><small>6 months</small></label>
+<label class="subscribe-option"><input type="radio" name="plan" value="annual"><strong>Annual</strong><small>12 months</small></label>
+</div></fieldset>
+<fieldset class="subscribe-step"><legend>02. Choose your edition</legend>
+<div class="subscribe-grid">
+<label class="subscribe-option"><img src="SubscriberBoy.jpg" alt="Boy edition"><strong>Boy</strong><input type="radio" name="edition" value="boy" checked></label>
+<label class="subscribe-option"><img src="SubscriberBoth.jpg" alt="Boy and Girl edition"><strong>Boy &amp; Girl</strong><input type="radio" name="edition" value="both"></label>
+<label class="subscribe-option"><img src="SubscriberGirl.jpg" alt="Girl edition"><strong>Girl</strong><input type="radio" name="edition" value="girl"></label>
+</div></fieldset>
+<fieldset class="subscribe-step"><legend>03. Review your order</legend>
+<div class="order-summary" aria-live="polite">
+<h3>Your subscription summary</h3>
+<div class="order-line"><span>Subscription</span><strong id="summary-plan"></strong></div>
+<div class="order-line"><span>Edition</span><strong id="summary-edition"></strong></div>
+<div class="order-line"><span>Duration</span><strong id="summary-duration"></strong></div>
+<div class="order-line"><span>Shipping</span><span>To be confirmed</span></div>
+<div class="order-line order-total"><span>Subscription price</span><strong id="summary-price"></strong></div>
+<button type="button" class="checkout-button" disabled>CONTINUE TO CHECKOUT</button>
+<p class="checkout-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> Checkout coming soon. Payments are not yet enabled.</p>
+</div></fieldset>
+</form></div></main>
+<footer><div class="social-links">
+<a href="https://facebook.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i><span>Facebook</span></a>
+<a href="https://www.instagram.com/angelvenegas76o" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i><span>Instagram</span></a>
+<a href="https://www.tiktok.com/@angelvenegas76o" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i><span>TikTok</span></a>
+</div><p class="copyright">&copy; 2026 Gabriel Venegas. All rights reserved.</p></footer>
+<script>
+const prices={monthly:{boy:16,girl:16,both:29.99},semiannual:{boy:89.99,girl:89.99,both:169.99},annual:{boy:164.99,girl:164.99,both:299.99}};
+const plans={monthly:['Monthly','1 month'],semiannual:['Semi-Annual','6 months'],annual:['Annual','12 months']};
+const editions={boy:'Boy',girl:'Girl',both:'Boy & Girl'};
+const form=document.getElementById('subscription-form');
+const params=new URLSearchParams(location.search);
+for(const name of ['plan','edition']){for(const radio of form.querySelectorAll('input[name="'+name+'"]')){if(radio.value===params.get(name))radio.checked=true;}}
+function updateOrder(){const plan=form.elements.plan.value;const edition=form.elements.edition.value;document.getElementById('summary-plan').textContent=plans[plan][0];document.getElementById('summary-duration').textContent=plans[plan][1];document.getElementById('summary-edition').textContent=editions[edition];document.getElementById('summary-price').textContent=prices[plan][edition].toLocaleString('en-US',{style:'currency',currency:'USD'});}
+form.addEventListener('change',updateOrder);updateOrder();
+</script>
+<script src="scroll-effects.js" defer></script>
+</body></html>
